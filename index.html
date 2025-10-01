@@ -76,12 +76,20 @@ input[type="number"], input[type="text"] {
             .then(response => response.json())
             .then(data => {
                 console.log(data);
-                document.getElementById('logradouro').value =  data.logradouro;
-                document.getElementById('bairro').value =  data.bairro ;
-                document.getElementById('cidade').value =  data.localidade; 
-                document.getElementById('estado').value =  data.estado ;
+                document.getElementById('logradouro').value =  data.logradouro || '';
+                document.getElementById('bairro').value =  data.bairro || '' ;
+                document.getElementById('cidade').value =  data.localidade || ''; 
+                document.getElementById('estado').value =  data.estado || '';
+                mudaBorda(0)
             })
-            .catch(error => console.error("Erro:", error));
+            .catch(error => mudaBorda(1));
         });
+        function mudaBorda(cor){
+            if(cor == 1){
+                campoCep.style.border = "4px solid red";
+            }else{
+                campoCep.style.border = "4px solid green";
+            }
+        }
 </script>
 </body>
